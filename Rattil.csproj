@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship the SQL scripts alongside the app so the database can be
+         created and seeded automatically the first time it runs. -->
+    <None Update="Data/Sql/schema.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Data/Sql/seed.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Data/Sql/migrations.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
